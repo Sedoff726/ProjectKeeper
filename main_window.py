@@ -288,14 +288,17 @@ class MainWindow(QMainWindow):
 
         right_splitter.addWidget(entry_list_wrap)
         right_splitter.addWidget(editor_wrap)
-        right_splitter.setSizes([320, 720])
+        entry_list_wrap.setMinimumWidth(280)
+        editor_wrap.setMinimumWidth(520)
+        right_splitter.setSizes([300, 760])
 
         right_layout.addLayout(right_header)
         right_layout.addWidget(right_splitter)
 
         splitter.addWidget(left_panel)
         splitter.addWidget(right_panel)
-        splitter.setSizes([280, 940])
+        left_panel.setMinimumWidth(320)
+        splitter.setSizes([360, 900])
 
         layout.addWidget(splitter)
         return page
