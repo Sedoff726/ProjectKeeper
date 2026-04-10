@@ -6,6 +6,7 @@ from typing import Optional
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QFrame,
+    QGraphicsDropShadowEffect,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -57,14 +58,8 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.central)
 
         self.root_layout = QVBoxLayout(self.central)
-        self.root_layout.setContentsMargins(12, 12, 12, 12)
-        self.root_layout.setSpacing(8)
-
-        self.search_input = QLineEdit()
-        self.search_input.setObjectName("topSearch")
-        self.search_input.setPlaceholderText("Поиск по проектам, блокам и записям...")
-        self.search_input.textChanged.connect(self.on_search_changed)
-        self.root_layout.addWidget(self.search_input)
+        self.root_layout.setContentsMargins(14, 14, 14, 14)
+        self.root_layout.setSpacing(0)
 
         self.stack = QStackedWidget()
         self.root_layout.addWidget(self.stack, 1)
@@ -83,13 +78,7 @@ class MainWindow(QMainWindow):
         QMessageBox.critical(self, title, message)
 
     def current_search(self) -> str:
-        return self.search_input.text().strip()
-
-    def on_search_changed(self) -> None:
-        if self.stack.currentWidget() == self.projects_page:
-            self.refresh_projects_list()
-        else:
-            self.refresh_project_view()
+        return ""
 
     # ====================== ГЛАВНЫЙ ЭКРАН (минимализм) ======================
     def build_projects_page(self) -> QWidget:
@@ -101,14 +90,15 @@ class MainWindow(QMainWindow):
         # Левое меню
         sidebar = QFrame()
         sidebar.setObjectName("sidebarPanel")
-        sidebar.setFixedWidth(320)
+        sidebar.setFixedWidth(300)
+        sidebar_shadow = QGraphicsDropShadowEffect(self)
+        sidebar_shadow.setBlurRadius(26)
+        sidebar_shadow.setOffset(6, 0)
+        sidebar_shadow.setColor(Qt.black)
+        sidebar.setGraphicsEffect(sidebar_shadow)
         side = QVBoxLayout(sidebar)
-        side.setContentsMargins(16, 24, 16, 24)
-        side.setSpacing(12)
-
-        sidebar_title = QLabel("Проекты")
-        sidebar_title.setObjectName("mutedLabel")
-        side.addWidget(sidebar_title)
+        side.setContentsMargins(8, 16, 8, 16)
+        side.setSpacing(6)
 
         self.projects_list = ClickableListWidget()
         self.projects_list.setObjectName("projectList")
@@ -120,7 +110,7 @@ class MainWindow(QMainWindow):
         content = QFrame()
         content.setObjectName("contentPanel")
         content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(80, 80, 80, 80)
+        content_layout.setContentsMargins(0, 0, 0, 0)
 
         create_container = QVBoxLayout()
         create_container.setAlignment(Qt.AlignCenter)
@@ -128,7 +118,8 @@ class MainWindow(QMainWindow):
 
         self.create_project_btn = QPushButton("Создать проект")
         self.create_project_btn.setObjectName("accentButton")
-        self.create_project_btn.setMinimumHeight(72)
+        self.create_project_btn.setMinimumHeight(60)
+        self.create_project_btn.setMinimumWidth(280)
         self.create_project_btn.clicked.connect(self.create_project)
 
         create_container.addStretch()
@@ -150,9 +141,9 @@ class MainWindow(QMainWindow):
 
         # Header
         header = QHBoxLayout()
-        header.setContentsMargins(24, 24, 24, 16)
+        header.setContentsMargins(14, 8, 14, 10)
 
-        self.back_btn = QPushButton("← Назад")
+        self.back_btn = QPushButton("← Проекты")
         self.back_btn.clicked.connect(self.go_back_to_projects)
 
         self.project_title = QLabel("Проект")
@@ -174,25 +165,48 @@ class MainWindow(QMainWindow):
 
         layout.addLayout(header)
 
+        toolbar = QHBoxLayout()
+        toolbar.setContentsMargins(14, 0, 14, 10)
+        toolbar.setSpacing(8)
+
+        self.add_block_btn = QPushButton("+ Блок")
+        self.add_block_btn.setObjectName("accentButton")
+        self.add_block_btn.clicked.connect(self.create_block)
+
+        self.add_entry_btn = QPushButton("+ Запись")
+        self.add_entry_btn.setObjectName("accentButton")
+        self.add_entry_btn.clicked.connect(self.create_entry)
+
+        self.delete_entry_btn = QPushButton("Удалить запись")
+        self.delete_entry_btn.setObjectName("dangerButton")
+        self.delete_entry_btn.clicked.connect(self.delete_entry)
+
+        toolbar.addWidget(self.add_block_btn)
+        toolbar.addWidget(self.add_entry_btn)
+        toolbar.addWidget(self.delete_entry_btn)
+        toolbar.addStretch()
+        layout.addLayout(toolbar)
+
         splitter = QSplitter(Qt.Horizontal)
 
         # Левый панель (блоки)
         left_panel = QFrame()
+        left_panel.setObjectName("glassPanel")
+        left_shadow = QGraphicsDropShadowEffect(self)
+        left_shadow.setBlurRadius(22)
+        left_shadow.setOffset(0, 6)
+        left_shadow.setColor(Qt.black)
+        left_panel.setGraphicsEffect(left_shadow)
         left_layout = QVBoxLayout(left_panel)
-        left_layout.setContentsMargins(14, 14, 14, 14)
-        left_layout.setSpacing(10)
+        left_layout.setContentsMargins(8, 8, 8, 8)
+        left_layout.setSpacing(6)
 
         left_header = QHBoxLayout()
         left_label = QLabel("Блоки")
         left_label.setObjectName("sectionLabel")
 
-        self.add_block_btn = QPushButton("+ Добавить блок")
-        self.add_block_btn.setObjectName("accentButton")
-        self.add_block_btn.clicked.connect(self.create_block)
-
         left_header.addWidget(left_label)
         left_header.addStretch()
-        left_header.addWidget(self.add_block_btn)
 
         self.blocks_list = ClickableListWidget()
         self.blocks_list.setMinimumWidth(250)
@@ -213,26 +227,22 @@ class MainWindow(QMainWindow):
 
         # Правая панель
         right_panel = QFrame()
+        right_panel.setObjectName("glassPanel")
+        right_shadow = QGraphicsDropShadowEffect(self)
+        right_shadow.setBlurRadius(22)
+        right_shadow.setOffset(0, 6)
+        right_shadow.setColor(Qt.black)
+        right_panel.setGraphicsEffect(right_shadow)
         right_layout = QVBoxLayout(right_panel)
-        right_layout.setContentsMargins(14, 14, 14, 14)
-        right_layout.setSpacing(10)
+        right_layout.setContentsMargins(8, 8, 8, 8)
+        right_layout.setSpacing(6)
 
         right_header = QHBoxLayout()
         self.current_block_title = QLabel("Выберите блок")
         self.current_block_title.setObjectName("sectionLabel")
 
-        self.add_entry_btn = QPushButton("+ Добавить запись")
-        self.add_entry_btn.setObjectName("accentButton")
-        self.add_entry_btn.clicked.connect(self.create_entry)
-
-        self.delete_entry_btn = QPushButton("Удалить запись")
-        self.delete_entry_btn.setObjectName("dangerButton")
-        self.delete_entry_btn.clicked.connect(self.delete_entry)
-
         right_header.addWidget(self.current_block_title)
         right_header.addStretch()
-        right_header.addWidget(self.add_entry_btn)
-        right_header.addWidget(self.delete_entry_btn)
 
         right_splitter = QSplitter(Qt.Horizontal)
 
@@ -278,14 +288,17 @@ class MainWindow(QMainWindow):
 
         right_splitter.addWidget(entry_list_wrap)
         right_splitter.addWidget(editor_wrap)
-        right_splitter.setSizes([320, 720])
+        entry_list_wrap.setMinimumWidth(280)
+        editor_wrap.setMinimumWidth(520)
+        right_splitter.setSizes([300, 760])
 
         right_layout.addLayout(right_header)
         right_layout.addWidget(right_splitter)
 
         splitter.addWidget(left_panel)
         splitter.addWidget(right_panel)
-        splitter.setSizes([280, 940])
+        left_panel.setMinimumWidth(320)
+        splitter.setSizes([360, 900])
 
         layout.addWidget(splitter)
         return page

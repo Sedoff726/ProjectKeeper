@@ -1,123 +1,148 @@
 APP_STYLE = """
-/* ==================== GLOBAL ==================== */
 QWidget {
-    background-color: #0A0C0E;
-    color: #E6EDF3;
+    background-color: #1F232A;
+    color: #E6EAF1;
     font-family: "Segoe UI Variable", "Segoe UI", system-ui;
     font-size: 14px;
 }
 
 QMainWindow {
-    background-color: #050708;
+    background-color: #1A1F26;
 }
 
-/* ==================== LEFT SIDEBAR (как в Quick Access) ==================== */
 QFrame#sidebarPanel {
-    background-color: #0F1318;
-    border-right: 1px solid #252A32;
-    border-top: 1px solid transparent;
-    border-bottom: 1px solid transparent;
-    border-radius: 0;
-    /* лёгкая тень справа */
-    box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.3);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #232932, stop:1 #1E242C);
+    border: 1px solid #323A45;
+    border-radius: 12px;
 }
 
-/* ==================== MAIN CONTENT ==================== */
 QFrame#contentPanel {
-    background-color: #0A0C0E;
+    background-color: transparent;
     border: none;
 }
 
-/* ==================== TYPOGRAPHY ==================== */
 QLabel#titleLabel {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 700;
     color: #FFFFFF;
-    letter-spacing: -0.5px;
+    letter-spacing: 0.2px;
 }
 
 QLabel#mutedLabel {
-    color: #9CA9B8;
-    font-size: 13px;
+    color: #8E99A8;
+    font-size: 12px;
 }
 
-/* ==================== BUTTONS (минимализм Windows 11) ==================== */
 QPushButton {
-    background-color: transparent;
-    border: 1px solid #2A2F35;
-    border-radius: 12px;
-    padding: 10px 24px;
-    color: #E0EDF5;
-    font-weight: 600;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2B323D, stop:1 #242B35);
+    border: 1px solid #3A4451;
+    border-radius: 10px;
+    padding: 9px 16px;
+    color: #E7EEF8;
+    font-weight: 500;
 }
 
 QPushButton:hover {
-    background-color: #1E2228;
-    border-color: #00A8FF;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #333C49, stop:1 #2A3340);
+    border-color: #4E5C6E;
 }
 
 QPushButton:pressed {
-    background-color: #00A8FF;
-    color: #0A0C0E;
+    background-color: #232C38;
 }
 
 QPushButton#accentButton {
-    background-color: #00A8FF;
-    border: none;
-    color: #0A0C0E;
-    font-weight: 700;
-    padding: 14px 32px;
-    font-size: 15px;
-}
-
-QPushButton#accentButton:hover {
-    background-color: #33C0FF;
-}
-
-QPushButton#dangerButton {
-    color: #FF8A8A;
-}
-
-/* ==================== LISTS (плоские, как в Проводнике) ==================== */
-QListWidget {
-    background: transparent;
-    border: none;
-    outline: none;
-    padding: 8px 0;
-}
-
-QListWidget::item {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3C82E8, stop:1 #2E6FCE);
+    border: 1px solid #6EA4F3;
+    color: #FFFFFF;
+    font-weight: 600;
     padding: 10px 20px;
-    border-radius: 0;
-    margin: 2px 8px;
-}
-
-QListWidget::item:hover {
-    background-color: #1E2228;
-}
-
-QListWidget::item:selected {
-    background-color: #00A8FF;
-    color: #0A0C0E;
-}
-
-/* Топ-поиск */
-QLineEdit#topSearch {
-    background-color: #11151A;
-    border: 1px solid #2A2F35;
-    border-radius: 8px;
-    padding: 12px 20px;
     font-size: 14px;
 }
 
-QLineEdit#topSearch:focus {
-    border-color: #00A8FF;
+QPushButton#accentButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #4D92F6, stop:1 #3A7BE0);
+    border-color: #93BCF8;
 }
 
-/* Splitter */
+QPushButton#dangerButton {
+    color: #FF9A9A;
+    border-color: #4A2E35;
+    background-color: #1A1315;
+}
+
+QListWidget {
+    background: #242B35;
+    border: 1px solid #353F4C;
+    border-radius: 10px;
+    outline: none;
+    padding: 4px 0;
+}
+
+QListWidget::item {
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 2px 0;
+    border: 1px solid transparent;
+}
+
+QListWidget::item:hover {
+    background-color: #1A2433;
+    border: 1px solid #2D3D52;
+}
+
+QListWidget::item:selected {
+    background-color: #20344C;
+    color: #F2F7FF;
+    border: 1px solid #3F6290;
+}
+
+QLineEdit,
+QTextEdit {
+    background-color: #252D38;
+    border: 1px solid #3A4656;
+    border-radius: 10px;
+    padding: 8px;
+    selection-background-color: #2A3A4D;
+    selection-color: #F1F6FD;
+}
+
+QLineEdit:focus,
+QTextEdit:focus {
+    border: 1px solid #76A3DD;
+}
+
 QSplitter::handle {
-    background-color: #252A32;
-    width: 1px;
-    margin: 0 4px;
+    background-color: #3A4350;
+    width: 2px;
+    margin: 0 3px;
+}
+
+QFrame#glassPanel {
+    border: 1px solid #374250;
+    border-radius: 12px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #262E39, stop:1 #202732);
+}
+
+QLabel#sectionLabel {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #AAB4C3;
+}
+
+QDialog {
+    background-color: #222A34;
+    border: 1px solid #3A4553;
+}
+
+QDialog QLabel {
+    color: #E8EDF5;
 }
 """
